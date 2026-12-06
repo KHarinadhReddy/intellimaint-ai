@@ -1,0 +1,56 @@
+# IntelliMaint AI — keep secrets, local artifacts, and caches out of Git
+
+# Secrets / environment
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+deploy/.env
+deploy/.env.*
+!deploy/.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / frontend
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+build/
+frontend/build/
+.vite/
+
+# Local databases / generated artifacts
+*.db
+*.sqlite
+*.sqlite3
+backend/intellimaint.db
+intellimaint.db
+backend/ml_models/
+ml_models/
+backend/app/ml_models/
+backend/data/
+data/
+backend/ml_models/*
+frontend/coverage/
+
+# Logs / OS / IDE
+*.log
+logs/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
