@@ -1,0 +1,33 @@
+# Render Blueprint (Option A): single-origin IntelliMaint AI web service.
+# Deploy: Render Dashboard -> New + -> Blueprint -> select this repo.
+# For true 24/7 + persistence use a paid web service plan (disk requires paid plan).
+# After first deploy, set CORS_ORIGINS to your exact Render URL, e.g. https://intellimaint-ai.onrender.com
+
+services:
+  - type: web
+    name: intellimaint-ai
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    disk:
+      name: intellimaint-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "false"
+      - key: SIMULATION_MODE
+        value: "true"
+      - key: DATABASE_URL
+        value: sqlite:////data/intellimaint.db
+      - key: ML_MODEL_PATH
+        value: /data/ml_models
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: HOST
+        value: "0.0.0.0"
+      # PORT is provided by Render automatically.
